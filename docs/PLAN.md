@@ -127,6 +127,13 @@ Tested with Playwright + extension loaded:
   - Also removes the rail's nested hide-arrow button without relying on its implementation-specific class
   - Hides the `#columns::after` and `#secondary::after` pseudo-elements that reserve the rail's 64px horizontal space
 
+### Bug Fixes (Dec 2026)
+- **Sidebar Shorts reappeared**: The mini-guide Shorts entry now uses `aria-label="Shorts"` and `href="/shorts/"` instead of `title`
+  - Shorts selectors now hide the whole `ytd-mini-guide-entry-renderer` / `ytd-guide-entry-renderer` via `:has()` (matching `title`, `aria-label` or `href^="/shorts"`), so no empty slot is left
+- **Sidebar "More" button**: Added to the Hide More from YouTube setting
+  - Mini-guide: `ytd-mini-guide-entry-renderer:has(a[aria-label="More"])`
+  - Full guide: the collapsible "More" section (`ytd-guide-collapsible-section-entry-renderer:has(#header-entry a[title="More"])`), which holds Premium, Music, Kids, Labs, Movies, Gaming, Podcasts, Playables, Memberships
+
 ### New Features (Feb 2026)
 - **Hide Most Relevant**: Added setting to hide "Most relevant" section on subscriptions page
   - Targets `ytd-horizontal-card-list-renderer[card-list-style="HORIZONTAL_CARD_LIST_STYLE_TYPE_CHANNEL_SHELF"]`
